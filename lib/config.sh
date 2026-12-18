@@ -51,6 +51,7 @@ get_profile_description() {
         python) echo "Python Development (managed via uv)" ;;
         go) echo "Go Development (installed from upstream archive)" ;;
         flutter) echo "Flutter Development (installed from fvm)" ;;
+        agentrinse) printf '%s\n' "Audit persistent coding-agent storage" ;;
         javascript) echo "JavaScript/TypeScript (Node installed via nvm)" ;;
         java) echo "Java Development (latest LTS, Maven, Gradle, Ant via SDKMan)" ;;
         ruby) echo "Ruby Development (gems, native deps, XML/YAML)" ;;
@@ -67,7 +68,7 @@ get_profile_description() {
 }
 
 get_all_profile_names() {
-    echo "core build-tools shell networking c openwrt rust python go flutter javascript java ruby php database devops web embedded datascience security ml"
+    printf '%s\n' "core build-tools shell networking c openwrt rust python go flutter javascript agentrinse java ruby php database devops web embedded datascience security ml"
 }
 
 profile_exists() {

@@ -269,6 +269,7 @@ claudebox profile rust go         # Rust + Go
 #### Available Profiles:
 
 **Core Profiles:**
+- **agentrinse** - Audit the current slot’s coding-agent storage. Run `claudebox add agentrinse`, open `claudebox shell`, then run `agentrinse audit --no-state --json --providers claude`. The profile stores XDG state under `~/.config/claudebox-state` on the slot’s existing persistent mount. AgentRinse recovery records and other XDG-aware tools in this image use that slot-local directory.
 - **core** - Core Development Utilities (compilers, VCS, shell tools)
 - **build-tools** - Build Tools (CMake, autotools, Ninja)
 - **shell** - Optional Shell Tools (fzf, SSH, man, rsync, file)

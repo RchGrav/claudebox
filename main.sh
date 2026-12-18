@@ -564,6 +564,10 @@ build_docker_image() {
                 
                 # Convert hyphens to underscores for function names
                 local profile_fn="get_profile_${profile//-/_}"
+                if [[ "$profile" =~ ^[a-z][a-z0-9_-]*$ && -f "$root_dir/lib/$profile_fn.sh" ]]; then
+                    # shellcheck disable=SC1090
+                    source "$root_dir/lib/$profile_fn.sh"
+                fi
                 if type -t "$profile_fn" >/dev/null; then
                     profile_installations+=$'\n'"$($profile_fn)"
                 fi

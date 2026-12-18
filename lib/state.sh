@@ -161,6 +161,17 @@ calculate_docker_layer_checksums() {
     local profiles_ini="$PROJECT_PARENT_DIR/profiles.ini"
     if [[ -f "$profiles_ini" ]]; then
         profiles_checksum=$(md5_file "$profiles_ini")
+        # An enabled standalone recipe is a build input even when profiles.ini is unchanged.
+        local profile recipe recipe_hashes=""
+        while IFS= read -r profile; do
+            recipe="$root_dir/lib/get_profile_${profile//-/_}.sh"
+            if [[ "$profile" =~ ^[a-z][a-z0-9_-]*$ && -f "$recipe" ]]; then
+                recipe_hashes+="$(md5_file "$recipe")"
+            fi
+        done < <(read_profile_section "$profiles_ini" "profiles")
+        if [[ -n "$recipe_hashes" ]]; then
+            profiles_checksum=$(md5_string "$profiles_checksum$recipe_hashes")
+        fi
         if [[ "$VERBOSE" == "true" ]]; then
             echo "[DEBUG] Profiles checksum: $profiles_checksum" >&2
         fi
