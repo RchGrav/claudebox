@@ -56,3 +56,19 @@ if grep -Eq 'agentrinse@|^ENV XDG_STATE_HOME=' "$SANDBOX/generated"; then
     error 'Empty profiles installed AgentRinse'
 fi
 printf 'PASS: empty profiles render without an empty-array error\n'
+
+# A recipe-only upgrade should rebuild projects that selected the profile.
+(
+    source "$ROOT_DIR/lib/os.sh"
+    source "$ROOT_DIR/lib/state.sh"
+    VERBOSE=false
+    recipe="$SCRIPT_DIR/lib/get_profile_agentrinse.sh"
+    before=$(calculate_docker_layer_checksums "$PROJECT_DIR")
+    printf '\n# inactive change\n' >> "$recipe"
+    test "$before" = "$(calculate_docker_layer_checksums "$PROJECT_DIR")"
+    printf '[profiles]\nagentrinse\n' > "$PROJECT_PARENT_DIR/profiles.ini"
+    before=$(calculate_docker_layer_checksums "$PROJECT_DIR")
+    printf '\n# active change\n' >> "$recipe"
+    test "$before" != "$(calculate_docker_layer_checksums "$PROJECT_DIR")"
+)
+printf 'PASS: only enabled standalone profile recipes invalidate the project image\n'

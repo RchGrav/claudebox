@@ -7,10 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Fixed
-- Install the shared atomic library required by the current Node.js LTS on Debian.
+- Install the shared atomic library required by Node.js on Debian, including when adding AgentRinse to a cached core image.
 
 ### Added
-- Optional `agentrinse` profile for auditing persistent Claude slot storage.
+- Optional `agentrinse` profile for auditing persistent Claude slot storage, with recovery records kept on the slot’s existing configuration mount. Updates to an enabled standalone profile recipe rebuild its project image.
 
 ## [2.0.1] - 2026-09-15
 
