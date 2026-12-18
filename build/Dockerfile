@@ -10,7 +10,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     rm -f /etc/apt/apt.conf.d/docker-clean && \
     echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/keep-cache && \
     apt-get update && \
-        apt-get install -y --no-autoremove --no-install-recommends ca-certificates curl locales gnupg && \
+        apt-get install -y --no-autoremove --no-install-recommends ca-certificates curl locales gnupg libatomic1 && \
     echo "en_US.UTF-8 UTF-8" > /etc/locale.gen && locale-gen en_US.UTF-8 &&\
         mkdir -p /usr/share/keyrings && \
         curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg -o /tmp/githubcli.gpg && \

@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+- Install the shared atomic library required by the current Node.js LTS on Debian.
+
 ### Added
 - Optional `agentrinse` profile for auditing persistent Claude slot storage.
 
