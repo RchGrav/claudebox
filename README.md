@@ -269,6 +269,7 @@ claudebox profile rust go         # Rust + Go
 #### Available Profiles:
 
 **Core Profiles:**
+- **agentrinse** - Audit the current slot’s coding-agent storage. Run `claudebox add agentrinse`, open `claudebox shell`, then run `agentrinse audit --no-state --providers claude`.
 - **core** - Core Development Utilities (compilers, VCS, shell tools)
 - **build-tools** - Build Tools (CMake, autotools, Ninja)
 - **shell** - Optional Shell Tools (fzf, SSH, man, rsync, file)

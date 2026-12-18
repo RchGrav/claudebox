@@ -4,6 +4,11 @@ All notable changes to ClaudeBox will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Added
+- Optional `agentrinse` profile for auditing persistent Claude slot storage.
+
 ## [2.0.1] - 2026-09-15
 
 ### Fixed
