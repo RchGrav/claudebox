@@ -51,7 +51,7 @@ get_profile_description() {
         python) echo "Python Development (managed via uv)" ;;
         go) echo "Go Development (installed from upstream archive)" ;;
         flutter) echo "Flutter Development (installed from fvm)" ;;
-        agentrinse) echo "Audit persistent coding-agent storage" ;;
+        agentrinse) printf '%s\n' "Audit persistent coding-agent storage" ;;
         javascript) echo "JavaScript/TypeScript (Node installed via nvm)" ;;
         java) echo "Java Development (latest LTS, Maven, Gradle, Ant via SDKMan)" ;;
         ruby) echo "Ruby Development (gems, native deps, XML/YAML)" ;;
@@ -68,7 +68,7 @@ get_profile_description() {
 }
 
 get_all_profile_names() {
-    echo "core build-tools shell networking c openwrt rust python go flutter javascript agentrinse java ruby php database devops web embedded datascience security ml"
+    printf '%s\n' "core build-tools shell networking c openwrt rust python go flutter javascript agentrinse java ruby php database devops web embedded datascience security ml"
 }
 
 profile_exists() {
@@ -289,14 +289,6 @@ USER root
 EOF
 }
 
-get_profile_agentrinse() {
-    cat << 'EOF'
-USER claude
-RUN bash -c "source /home/claude/.nvm/nvm.sh && npm install -g --engine-strict agentrinse@1.4.0 && agentrinse --version"
-USER root
-EOF
-}
-
 get_profile_java() {
     cat << 'EOF'
 USER claude
@@ -398,4 +390,4 @@ export -f get_profile_file_path read_config_value read_profile_section update_pr
 export -f get_profile_core get_profile_build_tools get_profile_shell get_profile_networking get_profile_c get_profile_openwrt
 export -f get_profile_rust get_profile_python get_profile_go get_profile_flutter get_profile_javascript get_profile_java get_profile_ruby
 export -f get_profile_php get_profile_database get_profile_devops get_profile_web get_profile_embedded get_profile_datascience
-export -f get_profile_security get_profile_ml get_profile_agentrinse
+export -f get_profile_security get_profile_ml

@@ -24,6 +24,7 @@ error() { printf '%s\n' "$*" >&2; exit 1; }
 printf '[profiles]\ncore\ndevops\njava\nshell\nagentrinse\n' > "$PROJECT_PARENT_DIR/profiles.ini"
 (build_docker_image)
 grep -Fq 'npm install -g --engine-strict agentrinse@' "$SANDBOX/generated"
+grep -Fxq 'ENV XDG_STATE_HOME=/home/claude/.config/claudebox-state' "$SANDBOX/generated"
 grep -Fq 'RUN apt-get update && apt-get install -y gcc' "$SANDBOX/generated"
 # Profile shell expressions must remain literal until Docker executes them.
 # shellcheck disable=SC2016
@@ -51,7 +52,7 @@ if grep -Eq '^RUN |\{\{' "$SANDBOX/generated"; then
     error 'Empty profiles generated an installation or unreplaced placeholder'
 fi
 grep -Fxq 'LABEL claudebox.project="test-project"' "$SANDBOX/generated"
-if grep -Fq 'agentrinse@' "$SANDBOX/generated"; then
+if grep -Eq 'agentrinse@|^ENV XDG_STATE_HOME=' "$SANDBOX/generated"; then
     error 'Empty profiles installed AgentRinse'
 fi
 printf 'PASS: empty profiles render without an empty-array error\n'
