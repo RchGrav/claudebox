@@ -274,6 +274,12 @@ run_claudebox_container() (
     
     # Mount .config directory
     docker_args+=(-v "$PROJECT_SLOT_DIR/.config":/home/$DOCKER_USER/.config)
+
+    # Keep recovery records with the slot after the temporary container exits.
+    if [[ -f "$PROJECT_PARENT_DIR/profiles.ini" ]] && get_current_profiles | grep -Fxq agentrinse; then
+        mkdir -p "$PROJECT_SLOT_DIR/.local/state/agentrinse"
+        docker_args+=(-v "$PROJECT_SLOT_DIR/.local/state/agentrinse:/home/$DOCKER_USER/.local/state/agentrinse")
+    fi
     
     # Mount .cache directory
     docker_args+=(-v "$PROJECT_SLOT_DIR/.cache":/home/$DOCKER_USER/.cache)
